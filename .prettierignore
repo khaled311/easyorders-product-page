@@ -1,0 +1,7 @@
+dist
+coverage
+test-results
+playwright-report
+package-lock.json
+src/test/fixtures
+pnpm-lock.yaml
