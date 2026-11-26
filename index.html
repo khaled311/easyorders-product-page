@@ -15,7 +15,9 @@
 
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-    <link rel="preconnect" href="https://easyorders.fra1.digitaloceanspaces.com" crossorigin />
+    <!-- Product photos: plain <img> requests (no CORS), so no crossorigin here, or the warm
+         connection wouldn't be the one the images use. -->
+    <link rel="preconnect" href="https://easyorders.fra1.digitaloceanspaces.com" />
     <link
       rel="stylesheet"
       href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap"

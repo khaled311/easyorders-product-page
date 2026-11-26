@@ -22,7 +22,8 @@ const controlButton =
  * Full-screen image viewer, opened by clicking the gallery image ("zoom on click").
  * - Click / tap the photo to zoom 2.5x at that point; move the pointer (or drag) to pan.
  * - ← / → keys, on-screen arrows, thumbnails, or a horizontal swipe change the image.
- * - Esc, the close button or the backdrop closes it (Headless UI: focus trap, scroll lock).
+ * - Esc, the close button or the backdrop closes it (native <dialog> via Modal: inert page,
+ *   focus returned on close, scroll lock).
  * Lazy-loaded with the gallery's first click, so it costs nothing on page load.
  */
 export default function ImageViewer({

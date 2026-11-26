@@ -28,9 +28,23 @@ interface GetJsonOptions {
   timeoutMs?: number
 }
 
+/** `AbortSignal.any`, with a fallback for browsers that don't have it yet (Safari < 17.4). */
+function anySignal(signals: AbortSignal[]): AbortSignal {
+  if (typeof AbortSignal.any === 'function') return AbortSignal.any(signals)
+  const controller = new AbortController()
+  for (const item of signals) {
+    if (item.aborted) {
+      controller.abort(item.reason)
+      break
+    }
+    item.addEventListener('abort', () => controller.abort(item.reason), { once: true })
+  }
+  return controller.signal
+}
+
 export async function getJson(url: string, { signal, timeoutMs = 10_000 }: GetJsonOptions = {}) {
   const timeout = AbortSignal.timeout(timeoutMs)
-  const combined = signal ? AbortSignal.any([signal, timeout]) : timeout
+  const combined = signal ? anySignal([signal, timeout]) : timeout
 
   let response: Response
   try {
